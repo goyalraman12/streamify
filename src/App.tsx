@@ -6,6 +6,7 @@ import Auth from "@/pages/Auth";
 import Index from "@/pages/Index";
 import TVShows from "@/pages/TVShows";
 import Movies from "@/pages/Movies";
+import NewPopular from "@/pages/NewPopular";
 import { AuthenticatedLayout } from "./components/AuthenticatedLayout";
 
 const App = () => (
@@ -22,6 +23,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/tv-shows" element={<TVShows />} />
             <Route path="/movies" element={<Movies />} />
+            <Route path="/new-popular" element={<NewPopular />} />
           </Route>
         </Routes>
       </AuthProvider>

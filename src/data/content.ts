@@ -259,3 +259,10 @@ export const mediaContent: MediaItem[] = [
       "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=450&fit=crop",
   },
 ];
+
+export const getTrendingContent = () => mediaContent.slice(1, 7);
+export const getNewReleases = () => mediaContent.slice(6, 12);
+export const getContinueWatching = () => mediaContent.slice(11, 16);
+export const getPopular = () => mediaContent.slice(15, 20);
+export const getFeaturedContent = () =>
+  mediaContent.find((item) => item.featured) || mediaContent[0];

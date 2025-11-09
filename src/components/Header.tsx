@@ -2,11 +2,10 @@ import { useState, useEffect } from "react";
 import { Search, Bell } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/auth-context";
-
-import { SearchOverlay } from "./components/SearchOverlay";
-import { UserMenu } from "./components/UserMenu";
+import { cn } from "@/lib/utils";
+import { UserMenu } from "./UserMenu";
+import { SearchOverlay } from "./SearchOverlay";
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);

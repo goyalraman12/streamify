@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "@/contexts/auth-context";
 import Auth from "@/pages/Auth";
 import Index from "@/pages/Index";
+import TVShows from "@/pages/TVShows";
 import { AuthenticatedLayout } from "./components/AuthenticatedLayout";
 
 const App = () => (
@@ -18,6 +19,7 @@ const App = () => (
           {/* Authenticated Routes */}
           <Route element={<AuthenticatedLayout />}>
             <Route path="/" element={<Index />} />
+            <Route path="/tv-shows" element={<TVShows />} />
           </Route>
         </Routes>
       </AuthProvider>

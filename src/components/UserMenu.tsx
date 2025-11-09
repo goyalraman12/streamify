@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown, User, Settings, HelpCircle, LogOut } from "lucide-react";
-import { useAuth } from "@/contexts/auth-context";
+import { useAuth } from "@/contexts/auth-context/use-auth";
 
 export const UserMenu = () => {
   const { user, signOut } = useAuth();

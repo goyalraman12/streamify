@@ -1,13 +1,13 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { User, Session } from "@supabase/supabase-js";
 
 import { supabase } from "@/lib/supabase";
+import { AuthContext } from "./use-auth";
 
-import { getRedirectUrl } from "./helpers";
-import type { AuthContextType } from "./type";
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const getRedirectUrl = (): string => {
+  return `${window.location.origin}/`;
+};
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -71,13 +71,4 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       {children}
     </AuthContext.Provider>
   );
-};
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
 };

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Search, Bell } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-import { useAuth } from "@/contexts/auth-context";
+import { useAuth } from "@/contexts/auth-context/use-auth";
 import { cn } from "@/lib/utils";
 import { UserMenu } from "./UserMenu";
 import { SearchOverlay } from "./SearchOverlay";

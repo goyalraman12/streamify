@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { Toaster } from "@/components/ui/toaster";
-import { AuthProvider } from "@/contexts/auth-context";
+import { AuthProvider } from "@/contexts/auth-context/AuthProvider";
 import Auth from "@/pages/Auth";
 import Index from "@/pages/Index";
 import TVShows from "@/pages/TVShows";

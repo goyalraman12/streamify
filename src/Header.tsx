@@ -5,6 +5,9 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/auth-context";
 
+import { SearchOverlay } from "./components/SearchOverlay";
+import { UserMenu } from "./components/UserMenu";
+
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -124,6 +127,7 @@ export const Header = () => {
                 >
                   <Bell className="w-5 h-5" />
                 </button>
+                <UserMenu />
               </>
             ) : (
               <Link
@@ -136,6 +140,8 @@ export const Header = () => {
           </div>
         </div>
       </header>
+
+      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 };

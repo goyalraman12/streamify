@@ -9,9 +9,10 @@ import Movies from "@/pages/Movies";
 import NewPopular from "@/pages/NewPopular";
 import MyList from "@/pages/MyList";
 import { AuthenticatedLayout } from "./components/AuthenticatedLayout";
+import { ThemeProvider } from "./contexts/theme-context/ThemeProvider";
 
 const App = () => (
-  <>
+  <ThemeProvider>
     <Toaster />
     <BrowserRouter>
       <AuthProvider>
@@ -30,7 +31,7 @@ const App = () => (
         </Routes>
       </AuthProvider>
     </BrowserRouter>
-  </>
+  </ThemeProvider>
 );
 
 export default App;

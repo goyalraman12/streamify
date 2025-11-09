@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
 
 const Auth = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { toast } = useToast();
 
   // detect if current route is /signin or /signup
   const isSignInRoute = location.pathname === "/sign-in";
@@ -32,13 +34,21 @@ const Auth = () => {
     setLoading(true);
 
     if (!email || !password) {
-      console.error("Email and password are required");
+      toast({
+        title: "Error",
+        description: "Please fill in all fields",
+        variant: "destructive",
+      });
       setLoading(false);
       return;
     }
 
     if (password.length < 6) {
-      console.error("Password must be at least 6 characters");
+      toast({
+        title: "Error",
+        description: "Password must be at least 6 characters",
+        variant: "destructive",
+      });
       setLoading(false);
       return;
     }
@@ -48,9 +58,17 @@ const Auth = () => {
       : await signUp(email, password);
 
     if (error) {
-      console.error("Authentication error:", error.message);
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
     } else if (!isLogin) {
-      console.log("Sign-up successful, verification email sent.");
+      toast({
+        title: "Success",
+        description:
+          "Account created! Please check your email to verify your account.",
+      });
     }
 
     setLoading(false);

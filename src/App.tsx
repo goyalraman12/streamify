@@ -5,6 +5,7 @@ import { AuthProvider } from "@/contexts/auth-context";
 import Auth from "@/pages/Auth";
 import Index from "@/pages/Index";
 import TVShows from "@/pages/TVShows";
+import Movies from "@/pages/Movies";
 import { AuthenticatedLayout } from "./components/AuthenticatedLayout";
 
 const App = () => (
@@ -20,6 +21,7 @@ const App = () => (
           <Route element={<AuthenticatedLayout />}>
             <Route path="/" element={<Index />} />
             <Route path="/tv-shows" element={<TVShows />} />
+            <Route path="/movies" element={<Movies />} />
           </Route>
         </Routes>
       </AuthProvider>

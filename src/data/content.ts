@@ -7,8 +7,9 @@ export interface MediaItem {
   rating: string;
   runtime: number;
   thumbnailUrl: string;
-  videoUrl?: string;
+  videoUrl?: string | null;
   featured?: boolean;
+  mediaType?: "movie" | "tv";
 }
 
 export const mediaContent: MediaItem[] = [

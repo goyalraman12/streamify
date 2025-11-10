@@ -9,6 +9,7 @@ import TVShows from "@/pages/TVShows";
 import Movies from "@/pages/Movies";
 import NewPopular from "@/pages/NewPopular";
 import MyList from "@/pages/MyList";
+import Search from "@/pages/Search";
 import { AuthenticatedLayout } from "./components/AuthenticatedLayout";
 import { ThemeProvider } from "./contexts/theme-context/ThemeProvider";
 
@@ -31,6 +32,7 @@ const App = () => (
               <Route path="/movies" element={<Movies />} />
               <Route path="/new-popular" element={<NewPopular />} />
               <Route path="/my-list" element={<MyList />} />
+              <Route path="/search" element={<Search />} />
             </Route>
           </Routes>
         </AuthProvider>

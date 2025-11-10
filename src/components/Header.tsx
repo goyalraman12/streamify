@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Search, Bell } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/contexts/auth-context/use-auth";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -105,6 +106,17 @@ export const Header = () => {
                 >
                   My List
                 </Link>
+                <Link
+                  to="/search"
+                  className={cn(
+                    "text-sm transition-colors",
+                    isActive("/search")
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  Search
+                </Link>
               </nav>
             )}
           </div>
@@ -114,7 +126,7 @@ export const Header = () => {
             {user ? (
               <>
                 <button
-                  onClick={() => setSearchOpen(true)}
+                  onClick={() => navigate("/search")}
                   aria-label="Search"
                   className="p-2 hover:bg-muted/50 rounded-sm transition-colors"
                 >
